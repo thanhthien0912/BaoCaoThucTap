@@ -1,0 +1,110 @@
+\newpage
+\section{Kết quả đạt được trong quá trình thực tập}
+
+\subsection{Kết quả về mặt chức năng}
+Sau tám tuần thực tập, em đã tham gia triển khai và hoàn thiện nhiều hạng mục có giá trị trực tiếp đối với ứng dụng Pay2s trên iOS. Bảng \ref{tab:ket-qua-chuc-nang} dưới đây khái quát các nhóm kết quả chức năng tiêu biểu.
+
+\hypertarget{tbl-results}{}
+\begin{longtable}{|L{3.8cm}|L{9.2cm}|}
+\caption{Các kết quả chức năng đạt được}\label{tab:ket-qua-chuc-nang}\\
+\hline
+\textbf{Nhóm chức năng} & \textbf{Kết quả đạt được} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Nhóm chức năng} & \textbf{Kết quả đạt được} \\
+\hline
+\endhead
+Nền tảng dự án & Hoàn thiện cấu trúc mã nguồn theo mô hình MVVM, tách rõ các lớp App, Core, Features và Shared; xây dựng lớp gọi API dùng chung; bổ sung cơ chế log phục vụ theo dõi. \\
+\hline
+Xác thực người dùng & Phát triển màn hình đăng nhập và đăng ký; tích hợp Face ID hoặc Touch ID; xử lý refresh token; hỗ trợ khôi phục session khi mở lại ứng dụng. \\
+\hline
+Dashboard & Thiết kế giao diện tổng quan hiển thị thống kê thu chi, số tài khoản và các điểm truy cập nhanh; tối ưu bố cục cho iPhone và iPad. \\
+\hline
+Giao dịch & Xây dựng màn hình lịch sử giao dịch, bộ lọc theo ngân hàng, thời gian và chiều giao dịch; hỗ trợ điều hướng nhanh từ Dashboard sang danh sách giao dịch liên quan. \\
+\hline
+Hóa đơn thanh toán & Hoàn thiện form Quick Order để tạo hóa đơn thu tiền; kết nối API cổng thanh toán; hiển thị QR code, liên kết thanh toán và bộ đếm thời gian; bổ sung lịch sử hóa đơn và trạng thái thanh toán. \\
+\hline
+Thông báo và realtime & Tích hợp Socket.IO nhận giao dịch theo thời gian thực; cấu hình thông báo đẩy APNs; xây dựng màn hình thông báo với các thao tác làm mới và đánh dấu đã đọc. \\
+\hline
+Cài đặt và hỗ trợ vận hành & Xây dựng màn hình cài đặt để xem hồ sơ, quản lý Face ID và thông báo; hỗ trợ gửi báo lỗi kèm log từ trong ứng dụng. \\
+\hline
+\end{longtable}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox[c][5.8cm][c]{0.42\textwidth}{\centering\textit{Hình giao diện đăng nhập}}}
+    \hfill
+    \fbox{\parbox[c][5.8cm][c]{0.42\textwidth}{\centering\textit{Hình màn hình Dashboard}}}
+    \caption{Giao diện đăng nhập và màn hình tổng quan của ứng dụng Pay2s}
+    \label{fig:login-dashboard}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox[c][5.8cm][c]{0.42\textwidth}{\centering\textit{Hình màn hình giao dịch và bộ lọc}}}
+    \hfill
+    \fbox{\parbox[c][5.8cm][c]{0.42\textwidth}{\centering\textit{Hình màn hình tạo hoá đơn}}}
+    \caption{Màn hình giao dịch và chức năng tạo hoá đơn thu tiền}
+    \label{fig:transactions-invoice-form}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox[c][5.8cm][c]{0.42\textwidth}{\centering\textit{Hình kết quả tạo hoá đơn với QR}}}
+    \hfill
+    \fbox{\parbox[c][5.8cm][c]{0.42\textwidth}{\centering\textit{Hình màn hình thông báo}}}
+    \caption{Kết quả tạo hoá đơn và màn hình thông báo của ứng dụng}
+    \label{fig:invoice-result-notifications}
+\end{figure}
+
+\subsection{Kết quả về mặt chất lượng và kỹ thuật}
+Ngoài phần tính năng, em còn đạt được nhiều kết quả liên quan đến độ ổn định và khả năng vận hành của ứng dụng:
+\begin{itemize}
+    \item Áp dụng \textbf{SSL Pinning} cho kết nối HTTP và WebSocket, góp phần nâng cao độ an toàn cho quá trình trao đổi dữ liệu.
+    \item Xây dựng bộ \textbf{theme dùng chung} về màu sắc, khoảng cách và kiểu chữ, giúp giao diện nhất quán hơn giữa các màn hình.
+    \item Hoàn thiện các \textbf{component tái sử dụng}, từ đó giảm trùng lặp mã và tăng tốc độ phát triển tính năng mới.
+    \item Viết \textbf{13 tệp kiểm thử} cho nhiều nhóm logic như xác thực, Quick Order, Keychain, notification storage, socket payload và transaction model, qua đó cải thiện độ tin cậy của mã nguồn.
+    \item Tích hợp \textbf{Sentry} để theo dõi crash, lỗi runtime và breadcrumb, hỗ trợ việc chẩn đoán sự cố nhanh hơn.
+\end{itemize}
+
+Những kết quả này cho thấy quá trình thực tập không chỉ dừng ở mục tiêu \textit{làm cho chức năng hoạt động}, mà còn hướng đến việc xây dựng sản phẩm theo hướng dễ bảo trì, dễ kiểm tra và an toàn hơn trong vận hành.
+
+\subsection{Kiến thức lý thuyết được củng cố}
+Thông qua các đầu việc đã thực hiện, em có điều kiện củng cố và vận dụng nhiều mảng kiến thức đã học tại trường:
+\begin{itemize}
+    \item Kiến trúc phần mềm cho ứng dụng di động, đặc biệt là cách tổ chức theo mô hình MVVM.
+    \item Nguyên lý giao tiếp client -- server thông qua API, xử lý request, response và định dạng dữ liệu JSON.
+    \item Quản lý phiên người dùng, xác thực và lưu trữ dữ liệu nhạy cảm trên thiết bị di động.
+    \item Kiểm thử phần mềm, bao gồm kiểm thử đơn vị và kiểm thử tích hợp ở mức phù hợp với ứng dụng.
+    \item Các nguyên tắc cơ bản về bảo mật kết nối và giám sát lỗi khi phần mềm vận hành.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox[c][5.8cm][c]{0.42\textwidth}{\centering\textit{Hình màn hình cài đặt}}}
+    \hfill
+    \fbox{\parbox[c][5.8cm][c]{0.42\textwidth}{\centering\textit{Hình màn hình hồ sơ tài khoản}}}
+    \caption{Màn hình cài đặt và hồ sơ tài khoản trong ứng dụng Pay2s}
+    \label{fig:settings-profile}
+\end{figure}
+
+\subsection{Kỹ năng thực hành học hỏi được}
+Đợt thực tập giúp em cải thiện rõ rệt các kỹ năng thực hành sau:
+\begin{itemize}
+    \item Kỹ năng đọc hiểu mã nguồn có sẵn và mở rộng trên nền dự án thực tế.
+    \item Kỹ năng phân tích yêu cầu thành các đầu việc nhỏ có thể triển khai từng bước.
+    \item Kỹ năng tối ưu giao diện cho nhiều kích thước màn hình, đặc biệt giữa iPhone và iPad.
+    \item Kỹ năng gỡ lỗi thông qua log, theo dõi trạng thái ứng dụng và phân tích dữ liệu phản hồi từ máy chủ.
+    \item Kỹ năng tự kiểm tra chất lượng trước khi bàn giao một hạng mục công việc.
+\end{itemize}
+
+\subsection{Đóng góp đối với đơn vị thực tập}
+Trong phạm vi vai trò của một sinh viên thực tập, em đã đóng góp vào tiến trình hoàn thiện sản phẩm thông qua các hạng mục nền tảng và những tính năng cụ thể. Giá trị đóng góp có thể khái quát ở ba điểm chính sau:
+\begin{enumerate}
+    \item Bổ sung được các phần việc có thể tích hợp trực tiếp vào ứng dụng như đăng nhập, giao dịch, hóa đơn, thông báo và cài đặt.
+    \item Hỗ trợ nâng chất lượng kỹ thuật của dự án bằng kiểm thử, logging, Sentry, SSL Pinning và các component tái sử dụng.
+    \item Giảm công việc lặp lại cho dự án nhờ chuẩn hóa cấu trúc mã nguồn và bộ theme dùng chung.
+\end{enumerate}
+
+Mặc dù phạm vi thực tập còn giới hạn, những kết quả đạt được cho thấy em đã có đóng góp cụ thể vào sản phẩm, thay vì chỉ dừng ở mức quan sát hoặc thực hiện các bài tập mang tính mô phỏng.

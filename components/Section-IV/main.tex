@@ -1,0 +1,56 @@
+\newpage
+
+\section{Nội dung công việc được phân công}
+
+\subsection{Mục tiêu thực tập}
+Mục tiêu chính của em trong đợt thực tập là tham gia hỗ trợ phát triển ứng dụng \textbf{Pay2s} trên iOS, qua đó rèn luyện năng lực làm việc theo dự án thực tế, củng cố kiến thức chuyên ngành và làm quen với yêu cầu chất lượng của sản phẩm phần mềm trong môi trường doanh nghiệp. Căn cứ vào kế hoạch thực tập và các đầu việc đã được phân công, nội dung công việc tập trung vào ba nhóm chính:
+\begin{itemize}
+    \item Hoàn thiện các tính năng nghiệp vụ cốt lõi của ứng dụng.
+    \item Bổ sung các lớp hỗ trợ về bảo mật, theo dõi lỗi và kiểm thử.
+    \item Chuẩn hóa cấu trúc mã nguồn và nâng cao trải nghiệm người dùng trên nhiều loại thiết bị.
+\end{itemize}
+
+\subsection{Kế hoạch và tiến độ theo tuần}
+Bảng \ref{tab:tien-do} tổng hợp các đầu việc chính trong tám tuần thực tập theo từng giai đoạn triển khai.
+
+\hypertarget{tbl-progress}{}
+\begin{longtable}{|C{1.2cm}|C{3.2cm}|p{8.6cm}|}
+\caption{Tổng hợp tiến độ thực tập theo tuần}\label{tab:tien-do}\\
+\hline
+\textbf{Tuần} & \textbf{Thời gian} & \textbf{Nội dung công việc chính} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Tuần} & \textbf{Thời gian} & \textbf{Nội dung công việc chính} \\
+\hline
+\endhead
+1 & 20/04/2026 -- 26/04/2026 & Tìm hiểu tổng quan về ứng dụng Pay2s trên iOS, nắm mục tiêu dự án, các chức năng chính, phạm vi phát triển, quy trình làm việc và tài liệu liên quan. \\
+\hline
+2 & 27/04/2026 -- 03/05/2026 & Thiết lập cấu trúc thư mục dự án theo mô hình MVVM; tách các lớp App, Core, Features và Shared; xây dựng lớp gọi API dùng chung; chuẩn hóa cách xử lý dữ liệu giữa các API dùng form-urlencoded và các API gateway dùng JSON; hoàn thành module lưu trữ Keychain và bổ sung ghi log bằng os.log. \\
+\hline
+3 & 04/05/2026 -- 10/05/2026 & Phát triển màn hình đăng nhập bằng tài khoản; tích hợp đăng nhập nhanh bằng Face ID hoặc Touch ID; xử lý quản lý phiên đăng nhập, refresh token và khôi phục session; xây dựng màn hình đăng ký có kiểm tra dữ liệu nhập vào trước khi gửi lên máy chủ. \\
+\hline
+4 & 11/05/2026 -- 17/05/2026 & Thiết kế trang Dashboard hiển thị tổng thu chi, số lượng tài khoản và thống kê; tối ưu bố cục co giãn cho iPhone và iPad. \\
+\hline
+5 & 18/05/2026 -- 24/05/2026 & Triển khai màn hình lịch sử giao dịch có bộ lọc theo ngân hàng, khoảng ngày và chiều tiền vào hoặc ra; bổ sung luồng điều hướng từ Dashboard sang danh sách giao dịch theo từng tài khoản ngân hàng. \\
+\hline
+6 & 25/05/2026 -- 31/05/2026 & Xây dựng form Quick Order để tạo hóa đơn thu tiền với các trường số tiền và tài khoản nhận; gọi API cổng thanh toán; hiển thị kết quả sau khi tạo hóa đơn gồm mã QR, liên kết thanh toán và đồng hồ đếm ngược; bổ sung lịch sử hóa đơn với các thao tác xem chi tiết, chia sẻ, hủy và tự cập nhật trạng thái. \\
+\hline
+7 & 01/06/2026 -- 07/06/2026 & Tích hợp Socket.IO để nhận giao dịch mới theo thời gian thực; xử lý payload và đẩy thông báo trong ứng dụng; cài đặt push notification với APNs; hoàn thiện màn hình thông báo có đánh dấu đã đọc, kéo để làm mới và đồng bộ từ máy chủ. \\
+\hline
+8 & 08/06/2026 -- 14/06/2026 & Tăng cường bảo mật bằng SSL Pinning cho HTTP và WebSocket; xây dựng bộ theme dùng chung về màu sắc, font chữ và khoảng cách; bổ sung các component tái sử dụng và tối ưu hiển thị trên iPad; viết 13 tệp kiểm thử; phát triển màn hình cài đặt; gắn Sentry để theo dõi crash và lỗi; tổng hợp đánh giá kết quả dự án. \\
+\hline
+\end{longtable}
+
+\subsection{Các hạng mục công việc tiêu biểu}
+Từ kế hoạch trên, các đầu việc em trực tiếp tham gia có thể nhóm lại như sau:
+\begin{itemize}
+    \item \textbf{Nhóm nền tảng kỹ thuật:} tổ chức lại cấu trúc dự án, xây dựng lớp API dùng chung, chuẩn hóa cách lưu trữ dữ liệu nhạy cảm bằng Keychain, bổ sung logging.
+    \item \textbf{Nhóm xác thực và tài khoản:} đăng nhập, đăng ký, xác thực sinh trắc học, quản lý phiên và refresh token.
+    \item \textbf{Nhóm nghiệp vụ giao dịch:} Dashboard, lịch sử giao dịch, Quick Order tạo hóa đơn thu tiền, hiển thị QR thanh toán, lịch sử hóa đơn.
+    \item \textbf{Nhóm thời gian thực và thông báo:} tích hợp Socket.IO, APNs, màn hình thông báo và đồng bộ trạng thái đọc chưa đọc.
+    \item \textbf{Nhóm chất lượng phần mềm:} SSL Pinning, bộ theme dùng chung, kiểm thử, theo dõi lỗi bằng Sentry và hoàn thiện màn hình cài đặt.
+\end{itemize}
+
+\subsection{Kết quả đầu ra của từng giai đoạn}
+Mỗi giai đoạn thực tập đều tạo ra đầu ra cụ thể thay vì chỉ dừng ở mức tìm hiểu. Giai đoạn đầu hình thành cấu trúc dự án rõ ràng và các module nền tảng; giai đoạn giữa tập trung hoàn thiện các màn hình nghiệp vụ có khả năng sử dụng; giai đoạn cuối hướng đến chất lượng, bảo mật và khả năng giám sát vận hành. Cách phân chia theo giai đoạn như vậy giúp em theo dõi tiến độ rõ ràng hơn, đồng thời đánh giá chính xác giá trị của từng đầu việc đối với sản phẩm tổng thể.
