@@ -4,7 +4,7 @@
 \subsection{Tiếp cận yêu cầu và phân tích bài toán}
 Trước mỗi đầu việc, em áp dụng quy trình gồm bốn bước: tiếp nhận yêu cầu, phân tích phạm vi ảnh hưởng, triển khai giải pháp và tự kiểm tra lại kết quả. Đối với các chức năng liên quan đến giao dịch hoặc xác thực, việc hiểu đúng luồng dữ liệu được ưu tiên ngay từ đầu nhằm hạn chế lỗi logic và tránh ảnh hưởng đến trải nghiệm người dùng.
 
-Việc phân tích yêu cầu không chỉ dừng ở câu hỏi \textit{cần làm gì} mà còn mở rộng sang \textit{vì sao phải làm như vậy} và \textit{nếu phát sinh lỗi thì tác động ở đâu}. Cách tiếp cận này giúp em tránh triển khai rời rạc từng màn hình mà không nắm được mối liên hệ giữa các thành phần trong hệ thống.
+Việc phân tích yêu cầu không chỉ dừng ở câu hỏi \textit{cần làm gì} mà còn mở rộng sang \textit{vì sao phải làm như vậy} và \textit{nếu phát sinh lỗi thì tác động ở đâu}. Cách tiếp cận này giúp em tránh triển khai rời rạc và nắm rõ mối liên hệ giữa các thành phần trong hệ thống.
 
 \subsection{Tổ chức kiến trúc mã nguồn}
 Một trong những hạng mục đầu tiên của em là sắp xếp lại cấu trúc thư mục dự án theo hướng \textbf{MVVM}. Các nhóm mã nguồn được tách thành App, Core, Features và Shared để giảm phụ thuộc chéo và tăng khả năng mở rộng. Cách chia này mang lại các lợi ích sau:
@@ -19,21 +19,21 @@ Với mô hình MVVM, em tập trung để lớp View chỉ đảm nhiệm hiể
 
 \begin{figure}[H]
     \centering
-    \fbox{\parbox[c][6cm][c]{0.88\textwidth}{\centering\textit{Vị trí chèn hình sơ đồ kiến trúc MVVM / cấu trúc App -- Core -- Features -- Shared}}}
-    \caption{Sơ đồ tổ chức mã nguồn theo mô hình MVVM}
+    \includegraphics[width=0.88\textwidth]{image/app/cautruc.png}
+    \caption{Cấu trúc thư mục mã nguồn của ứng dụng Pay2s theo định hướng MVVM}
     \label{fig:mvvm-architecture}
 \end{figure}
 
 \subsection{Phương pháp triển khai lớp giao tiếp dữ liệu}
 Đối với các yêu cầu giao tiếp với máy chủ, em xây dựng lớp API dùng chung nhằm thống nhất cách cấu hình endpoint, gửi request và tiếp nhận response. Việc trừu tượng hóa lớp giao tiếp này giúp giảm lặp mã, đồng thời tạo thuận lợi cho bảo trì khi có thay đổi ở phần xác thực hoặc định dạng dữ liệu.
 
-Trong quá trình thực hiện, em còn phải xử lý đồng thời hai cách giao tiếp dữ liệu: nhóm API chính sử dụng \textit{form-urlencoded}, trong khi các API của cổng thanh toán sử dụng \textit{JSON}. Việc nắm rõ đặc điểm của từng kiểu request và response giúp em giảm lỗi tích hợp giữa ứng dụng iOS, hệ thống backend và payment gateway.
+Trong quá trình thực hiện, em xử lý đồng thời hai cách giao tiếp dữ liệu: nhóm API chính sử dụng \textit{form-urlencoded}, còn API của cổng thanh toán sử dụng \textit{JSON}. Việc nắm rõ đặc điểm của từng kiểu request và response giúp giảm lỗi tích hợp giữa ứng dụng iOS, backend và payment gateway.
 
 \subsection{Phương pháp xử lý xác thực và bảo mật}
 Các tính năng liên quan đến người dùng được triển khai theo nguyên tắc ưu tiên an toàn dữ liệu. Những nội dung em tham gia gồm:
 \begin{itemize}
     \item Lưu trữ dữ liệu nhạy cảm bằng \textbf{Keychain} thay cho bộ nhớ thông thường.
-    \item Hỗ trợ đăng nhập sinh trắc học bằng \textbf{Face ID} hoặc \textbf{Touch ID} để tăng tiện lợi nhưng vẫn giữ mức an toàn phù hợp.
+    \item Hỗ trợ đăng nhập sinh trắc học bằng \textbf{Face ID} để tăng tiện lợi nhưng vẫn giữ mức an toàn phù hợp.
     \item Quản lý vòng đời phiên đăng nhập, bao gồm refresh token và khôi phục session khi người dùng mở lại ứng dụng.
     \item Áp dụng \textbf{SSL Pinning} cho cả HTTP và WebSocket nhằm giảm nguy cơ tấn công trung gian.
 \end{itemize}
@@ -49,12 +49,12 @@ Với từng nhóm màn hình như Dashboard, lịch sử giao dịch hay hóa �
     \item Kiểm tra các trường hợp thành công, rỗng dữ liệu và lỗi.
 \end{enumerate}
 
-Chẳng hạn, với chức năng Quick Order tạo hóa đơn thu tiền, em không chỉ xử lý form nhập mà còn phải quan tâm đến luồng trả kết quả sau khi tạo, bao gồm QR code, liên kết thanh toán, trạng thái thanh toán và thời gian hết hạn. Điều này giúp chức năng hoàn chỉnh hơn ở góc nhìn người dùng cuối.
+Với chức năng Quick Order tạo hóa đơn thu tiền, em không chỉ xử lý form nhập mà còn quan tâm đến luồng trả kết quả sau khi tạo như trạng thái thanh toán và thời gian hết hạn. Điều này giúp chức năng hoàn chỉnh hơn ở góc nhìn người dùng cuối.
 
 \subsection{Phương pháp xử lý dữ liệu thời gian thực và thông báo}
-Khi tích hợp Socket.IO, em cần quan tâm đến khả năng nhận dữ liệu mới đúng thời điểm, cập nhật giao diện hợp lý và tránh làm rối trạng thái ứng dụng. Em thực hiện theo hướng chuẩn hóa payload nhận được, ánh xạ về model nội bộ và sau đó phát thông báo tới các màn hình liên quan.
+Khi tích hợp Socket.IO, em tập trung vào việc nhận dữ liệu đúng thời điểm, cập nhật giao diện hợp lý và tránh làm rối trạng thái ứng dụng. Em thực hiện theo hướng chuẩn hóa payload, ánh xạ về model nội bộ và phát thông báo tới các màn hình liên quan.
 
-Song song đó, em cấu hình push notification với APNs để người dùng vẫn nhận được thông tin khi ứng dụng không ở trạng thái mở. Việc kết hợp thông báo đẩy với cập nhật thời gian thực giúp ứng dụng phản hồi kịp thời hơn trước các thay đổi phát sinh từ hệ thống.
+Song song đó, em cấu hình push notification với APNs để người dùng vẫn nhận được thông tin khi ứng dụng không ở trạng thái mở. Việc kết hợp thông báo đẩy với cập nhật thời gian thực giúp ứng dụng phản hồi kịp thời hơn.
 
 \subsection{Phương pháp đảm bảo chất lượng}
 Bên cạnh phần chức năng, em chú trọng đến các biện pháp nâng cao chất lượng sản phẩm:
@@ -65,4 +65,4 @@ Bên cạnh phần chức năng, em chú trọng đến các biện pháp nâng 
     \item Chuẩn hóa bộ theme, font chữ, spacing và component dùng lại để giao diện đồng nhất hơn.
 \end{itemize}
 
-Qua quá trình này, em nhận ra rằng một sản phẩm tốt không chỉ cần đầy đủ chức năng mà còn phải dễ bảo trì, dễ theo dõi lỗi và đủ ổn định để triển khai trong môi trường thực tế.
+Qua quá trình này, em nhận ra sản phẩm không chỉ cần đầy đủ chức năng mà còn phải dễ bảo trì, dễ theo dõi lỗi và đủ ổn định khi triển khai thực tế.
