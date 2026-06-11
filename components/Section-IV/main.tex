@@ -13,6 +13,8 @@ Mục tiêu chính của em trong đợt thực tập là tham gia hỗ trợ ph
 \subsection{Kế hoạch và tiến độ theo tuần}
 Bảng \ref{tab:tien-do} tổng hợp các đầu việc chính trong tám tuần thực tập theo từng giai đoạn triển khai.
 
+\newcommand{\DateCell}[2]{\shortstack[c]{\strut #1 --\\#2\strut}}
+
 \hypertarget{tbl-progress}{}
 \begin{longtable}{|C{1.2cm}|C{3.2cm}|p{8.6cm}|}
 \caption{Tổng hợp tiến độ thực tập theo tuần}\label{tab:tien-do}\\
@@ -24,21 +26,21 @@ Bảng \ref{tab:tien-do} tổng hợp các đầu việc chính trong tám tuầ
 \textbf{Tuần} & \textbf{Thời gian} & \textbf{Nội dung công việc chính} \\
 \hline
 \endhead
-1 & 20/04/2026 -- 26/04/2026 & Tìm hiểu tổng quan về ứng dụng Pay2s trên iOS, nắm mục tiêu dự án, các chức năng chính, phạm vi phát triển, quy trình làm việc và tài liệu liên quan. \\
+1 & \DateCell{20/04/2026}{26/04/2026} & Tìm hiểu tổng quan về ứng dụng Pay2s trên iOS, nắm mục tiêu dự án, các chức năng chính, phạm vi phát triển, quy trình làm việc và tài liệu liên quan. \\
 \hline
-2 & 27/04/2026 -- 03/05/2026 & Thiết lập cấu trúc thư mục dự án theo mô hình MVVM; tách các lớp App, Core, Features và Shared; xây dựng lớp gọi API dùng chung; chuẩn hóa cách xử lý dữ liệu giữa các API dùng form-urlencoded và các API gateway dùng JSON; hoàn thành module lưu trữ Keychain và bổ sung ghi log bằng os.log. \\
+2 & \DateCell{27/04/2026}{03/05/2026} & Thiết lập cấu trúc thư mục dự án theo mô hình MVVM; tách các lớp App, Core, Features và Shared; xây dựng lớp gọi API dùng chung; chuẩn hóa cách xử lý dữ liệu giữa các API dùng form-urlencoded và các API gateway dùng JSON; hoàn thành module lưu trữ Keychain và bổ sung ghi log bằng os.log. \\
 \hline
-3 & 04/05/2026 -- 10/05/2026 & Phát triển màn hình đăng nhập bằng tài khoản; tích hợp đăng nhập nhanh bằng Face ID hoặc Touch ID; xử lý quản lý phiên đăng nhập, refresh token và khôi phục session; xây dựng màn hình đăng ký có kiểm tra dữ liệu nhập vào trước khi gửi lên máy chủ. \\
+3 & \DateCell{04/05/2026}{10/05/2026} & Phát triển màn hình đăng nhập bằng tài khoản; tích hợp đăng nhập nhanh bằng Face ID; xử lý quản lý phiên đăng nhập, refresh token và khôi phục session; xây dựng màn hình đăng ký có kiểm tra dữ liệu nhập vào trước khi gửi lên máy chủ. \\
 \hline
-4 & 11/05/2026 -- 17/05/2026 & Thiết kế trang Dashboard hiển thị tổng thu chi, số lượng tài khoản và thống kê; tối ưu bố cục co giãn cho iPhone và iPad. \\
+4 & \DateCell{11/05/2026}{17/05/2026} & Thiết kế trang Dashboard hiển thị tổng thu chi, số lượng tài khoản và thống kê; tối ưu bố cục co giãn cho iPhone và iPad. \\
 \hline
-5 & 18/05/2026 -- 24/05/2026 & Triển khai màn hình lịch sử giao dịch có bộ lọc theo ngân hàng, khoảng ngày và chiều tiền vào hoặc ra; bổ sung luồng điều hướng từ Dashboard sang danh sách giao dịch theo từng tài khoản ngân hàng. \\
+5 & \DateCell{18/05/2026}{24/05/2026} & Triển khai màn hình lịch sử giao dịch có bộ lọc theo ngân hàng, khoảng ngày và chiều tiền vào hoặc ra; bổ sung luồng điều hướng từ Dashboard sang danh sách giao dịch theo từng tài khoản ngân hàng. \\
 \hline
-6 & 25/05/2026 -- 31/05/2026 & Xây dựng form Quick Order để tạo hóa đơn thu tiền với các trường số tiền và tài khoản nhận; gọi API cổng thanh toán; hiển thị kết quả sau khi tạo hóa đơn gồm mã QR, liên kết thanh toán và đồng hồ đếm ngược; bổ sung lịch sử hóa đơn với các thao tác xem chi tiết, chia sẻ, hủy và tự cập nhật trạng thái. \\
+6 & \DateCell{25/05/2026}{31/05/2026} & Xây dựng form Quick Order để tạo hóa đơn thu tiền với các trường số tiền và tài khoản nhận; gọi API cổng thanh toán; hiển thị kết quả sau khi tạo hóa đơn gồm mã QR, liên kết thanh toán và đồng hồ đếm ngược; bổ sung lịch sử hóa đơn với các thao tác xem chi tiết, chia sẻ, hủy và tự cập nhật trạng thái. \\
 \hline
-7 & 01/06/2026 -- 07/06/2026 & Tích hợp Socket.IO để nhận giao dịch mới theo thời gian thực; xử lý payload và đẩy thông báo trong ứng dụng; cài đặt push notification với APNs; hoàn thiện màn hình thông báo có đánh dấu đã đọc, kéo để làm mới và đồng bộ từ máy chủ. \\
+7 & \DateCell{01/06/2026}{07/06/2026} & Tích hợp Socket.IO để nhận giao dịch mới theo thời gian thực; xử lý payload và đẩy thông báo trong ứng dụng; cài đặt push notification với APNs; hoàn thiện màn hình thông báo có đánh dấu đã đọc, kéo để làm mới và đồng bộ từ máy chủ. \\
 \hline
-8 & 08/06/2026 -- 14/06/2026 & Tăng cường bảo mật bằng SSL Pinning cho HTTP và WebSocket; xây dựng bộ theme dùng chung về màu sắc, font chữ và khoảng cách; bổ sung các component tái sử dụng và tối ưu hiển thị trên iPad; viết 13 tệp kiểm thử; phát triển màn hình cài đặt; gắn Sentry để theo dõi crash và lỗi; tổng hợp đánh giá kết quả dự án. \\
+8 & \DateCell{08/06/2026}{14/06/2026} & Tăng cường bảo mật bằng SSL Pinning cho HTTP và WebSocket; xây dựng bộ theme dùng chung về màu sắc, font chữ và khoảng cách; bổ sung các component tái sử dụng và tối ưu hiển thị trên iPad; viết 13 tệp kiểm thử; phát triển màn hình cài đặt; gắn Sentry để theo dõi crash và lỗi; tổng hợp đánh giá kết quả dự án. \\
 \hline
 \end{longtable}
 
